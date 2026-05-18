@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block API endpoints (crawlers should not index JSON/API responses)
+Disallow: /api/
+# Block admin panel and file uploads from indexing
+Disallow: /admin/
+Disallow: /uploads/
+
+# Crawl-delay for respectful bots
+Crawl-delay: 1

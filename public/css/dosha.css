@@ -1,0 +1,957 @@
+/* ========================================================
+   Dosha Calculators — drikpanchang-inspired design
+   Matched to Panchang.pro color system
+   ======================================================== */
+
+.pp-dosha-inline {
+  --dp-saffron:   #c8590a;
+  --dp-saffron-l: #f5e6d3;
+  --dp-saffron-b: #e8892a;
+  --dp-yellow:    #FEDC0B;
+  --dp-yellow-s:  #FFF5B0;
+  --dp-ink:       #15151A;
+  --dp-ink2:      #2B2B33;
+  --dp-line:      rgba(0,0,0,0.10);
+  --dp-muted:     #6b6b75;
+  --dp-card:      #ffffff;
+  --dp-bg:        #f7f3ee;
+  --dp-good:      #1f9d55;
+  --dp-good-bg:   #e6f6ec;
+  --dp-bad:       #c62828;
+  --dp-bad-bg:    #fde4e4;
+  --dp-neut:      #7a5c00;
+  --dp-neut-bg:   #fff8e1;
+  --dp-accent:    #6d28d9;
+
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--dp-ink);
+  width: min(900px, calc(100% - 32px));
+  margin: 16px auto 60px;
+}
+
+html.dark .pp-dosha-inline {
+  --dp-saffron:   #e8892a;
+  --dp-saffron-l: #2a1e0f;
+  --dp-saffron-b: #c8590a;
+  --dp-card:      #1e1e26;
+  --dp-bg:        #181820;
+  --dp-ink:       #f4f4f6;
+  --dp-ink2:      #c8c8d0;
+  --dp-line:      rgba(255,255,255,0.09);
+  --dp-muted:     #a0a0aa;
+  --dp-good-bg:   rgba(31,157,85,0.18);
+  --dp-bad-bg:    rgba(198,40,40,0.20);
+  --dp-neut-bg:   rgba(254,220,11,0.10);
+}
+
+main.pp-dosha-active > *:not(.pp-dosha-inline) { display: none; }
+
+/* ── Breadcrumb ── */
+.pp-dosha-inline .dp-crumb {
+  font-size: 13px; color: var(--dp-muted); margin: 0 0 10px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 2px;
+}
+.pp-dosha-inline .dp-crumb a {
+  color: var(--dp-saffron); text-decoration: none; font-weight: 500;
+}
+.pp-dosha-inline .dp-crumb a:hover { text-decoration: underline; }
+.pp-dosha-inline .dp-crumb span { color: var(--dp-ink); font-weight: 600; }
+.pp-dosha-inline .dp-crumb .dp-crumb-sep { color: var(--dp-muted); margin: 0 3px; }
+
+/* ── Section tab (drikpanchang-style amber tab) ── */
+.pp-dosha-inline .dp-section-tab {
+  display: inline-block;
+  background: var(--dp-saffron);
+  color: #fff;
+  font-size: 16px; font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 0;
+  letter-spacing: 0.01em;
+}
+html.dark .pp-dosha-inline .dp-section-tab { color: #fff; }
+
+/* ── Dosha page topbar (title + back button) ── */
+.pp-dosha-inline .dp-dosha-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.pp-dosha-inline .dp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dp-saffron);
+  background: var(--dp-saffron-l);
+  border: 1.5px solid rgba(200,89,10,0.28);
+  border-radius: 6px;
+  padding: 6px 14px;
+  text-decoration: none;
+  transition: background .15s, border-color .15s, color .15s;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+.pp-dosha-inline .dp-back-btn:hover {
+  background: rgba(200,89,10,0.18);
+  border-color: var(--dp-saffron);
+  color: var(--dp-saffron-b);
+  text-decoration: none;
+}
+html.dark .pp-dosha-inline .dp-back-btn {
+  background: rgba(232,137,42,0.12);
+  border-color: rgba(232,137,42,0.3);
+  color: var(--dp-saffron);
+}
+html.dark .pp-dosha-inline .dp-back-btn:hover {
+  background: rgba(232,137,42,0.22);
+  border-color: var(--dp-saffron);
+}
+
+/* ── Info media block (icon + description) ── */
+.pp-dosha-inline .dp-info-media {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--dp-saffron-l);
+  border: 1px solid rgba(200,89,10,0.25);
+  border-radius: 0 8px 8px 8px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+html.dark .pp-dosha-inline .dp-info-media {
+  border-color: rgba(232,137,42,0.20);
+}
+.pp-dosha-inline .dp-info-icon {
+  font-size: 52px; line-height: 1; flex-shrink: 0;
+  background: rgba(200,89,10,0.12); border-radius: 8px;
+  width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;
+}
+.pp-dosha-inline .dp-info-body {
+  flex: 1; min-width: 0;
+}
+.pp-dosha-inline .dp-info-body p {
+  margin: 0; font-size: 14px; line-height: 1.65; color: var(--dp-ink2);
+}
+.pp-dosha-inline .dp-info-body strong { color: var(--dp-saffron); }
+
+/* ── Form card ── */
+.pp-dosha-inline .dp-form-card {
+  background: var(--dp-card);
+  border: 1px solid var(--dp-line);
+  border-radius: 8px;
+  overflow: visible;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+html.dark .pp-dosha-inline .dp-form-card { box-shadow: 0 2px 12px rgba(0,0,0,0.30); }
+
+/* form header bar */
+.pp-dosha-inline .dp-form-bar {
+  background: var(--dp-saffron);
+  color: #fff;
+  padding: 10px 18px;
+  font: 700 14px/1 inherit;
+  letter-spacing: 0.01em;
+  border-radius: 8px 8px 0 0;
+}
+html.dark .pp-dosha-inline .dp-form-bar { background: var(--dp-saffron-b); }
+
+/* form table layout */
+.pp-dosha-inline .dp-form-table {
+  width: 100%; border-collapse: collapse;
+}
+.pp-dosha-inline .dp-form-table tr {
+  border-bottom: 1px solid var(--dp-line);
+}
+.pp-dosha-inline .dp-form-table tr:last-child { border-bottom: none; }
+.pp-dosha-inline .dp-form-table th {
+  width: 160px; padding: 12px 16px;
+  text-align: right; vertical-align: middle;
+  font-size: 13px; font-weight: 600; color: var(--dp-ink2);
+  white-space: nowrap;
+  background: var(--dp-bg);
+  border-right: 1px solid var(--dp-line);
+}
+html.dark .pp-dosha-inline .dp-form-table th { background: rgba(255,255,255,0.03); }
+.pp-dosha-inline .dp-form-table td {
+  padding: 10px 14px; vertical-align: middle;
+}
+.pp-dosha-inline .dp-fi {
+  margin-right: 6px; font-size: 15px;
+}
+
+/* inline select group in a table cell */
+.pp-dosha-inline .dp-inline-group {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+
+/* selects */
+.pp-dosha-inline .dp-sel {
+  padding: 6px 8px;
+  border: 1.5px solid var(--dp-line);
+  border-radius: 5px;
+  background: var(--dp-card);
+  color: var(--dp-ink);
+  font: 600 13px/1 inherit;
+  outline: none;
+  cursor: pointer;
+  appearance: auto;
+}
+.pp-dosha-inline .dp-sel:focus { border-color: var(--dp-saffron); box-shadow: 0 0 0 3px rgba(200,89,10,0.12); }
+.pp-dosha-inline .dp-sel-sm  { min-width: 68px; }
+.pp-dosha-inline .dp-sel-md  { min-width: 84px; }
+.pp-dosha-inline .dp-sel-lg  { min-width: 150px; }
+.pp-dosha-inline .dp-sel-xl  { min-width: 210px; }
+
+/* text + number inputs */
+.pp-dosha-inline .dp-text-in,
+.pp-dosha-inline .dp-num-in {
+  padding: 6px 10px;
+  border: 1.5px solid var(--dp-line);
+  border-radius: 5px;
+  background: var(--dp-card);
+  color: var(--dp-ink);
+  font: 600 13px/1 inherit;
+  outline: none;
+  width: 100%; max-width: 280px; box-sizing: border-box;
+}
+.pp-dosha-inline .dp-num-in { max-width: 160px; }
+.pp-dosha-inline .dp-text-in:focus,
+.pp-dosha-inline .dp-num-in:focus { border-color: var(--dp-saffron); box-shadow: 0 0 0 3px rgba(200,89,10,0.12); }
+
+/* gender toggle */
+.pp-dosha-inline .dp-gender-group { display: flex; gap: 0; border-radius: 6px; overflow: hidden; border: 1.5px solid var(--dp-saffron); display: inline-flex; }
+.pp-dosha-inline .dp-gender-btn {
+  padding: 6px 16px;
+  border: none; background: transparent;
+  color: var(--dp-saffron); font: 600 13px/1 inherit;
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.pp-dosha-inline .dp-gender-btn + .dp-gender-btn { border-left: 1px solid var(--dp-saffron); }
+.pp-dosha-inline .dp-gender-btn.dp-gender-active { background: var(--dp-saffron); color: #fff; }
+.pp-dosha-inline .dp-gender-btn:not(.dp-gender-active):hover { background: var(--dp-saffron-l); }
+
+/* optional label */
+.pp-dosha-inline .dp-optional {
+  display: inline-block; font: 500 10px/1 inherit;
+  color: var(--dp-saffron); background: rgba(200,89,10,0.10);
+  border: 1px solid rgba(200,89,10,0.25); border-radius: 4px;
+  padding: 1px 5px; margin-left: 4px; vertical-align: middle;
+  letter-spacing: .02em;
+}
+
+/* city search */
+.pp-dosha-inline .dp-city-cell { padding-top: 6px; padding-bottom: 6px; position: relative; }
+.pp-dosha-inline .dp-city-wrap { display: flex; gap: 8px; align-items: center; }
+.pp-dosha-inline .dp-city-in  { flex: 1; max-width: 260px; }
+.pp-dosha-inline .dp-city-search-btn { flex-shrink: 0; }
+.pp-dosha-inline .dp-city-results { position: relative; margin-top: 4px; min-height: 0; }
+.pp-dosha-inline .dp-city-list {
+  position: absolute; z-index: 9999; left: 0; top: 0;
+  width: calc(100vw - 80px); max-width: 420px;
+  background: var(--dp-card);
+  border: 1.5px solid var(--dp-saffron);
+  border-radius: 7px; overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+.pp-dosha-inline .dp-city-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  width: 100%; padding: 11px 12px; border: none; background: transparent;
+  color: var(--dp-ink); font: 500 12.5px/1.35 inherit; cursor: pointer;
+  text-align: left; transition: background .1s;
+  -webkit-tap-highlight-color: rgba(200,89,10,0.12);
+}
+.pp-dosha-inline .dp-city-item + .dp-city-item { border-top: 1px solid var(--dp-line); }
+.pp-dosha-inline .dp-city-item:hover,
+.pp-dosha-inline .dp-city-item:active { background: var(--dp-saffron-l); color: var(--dp-saffron-d); }
+.pp-dosha-inline .dp-city-icon { flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+.pp-dosha-inline .dp-city-label { flex: 1; }
+.pp-dosha-inline .dp-city-searching,
+.pp-dosha-inline .dp-city-none {
+  font: 500 12px/1 inherit; color: var(--dp-ink2);
+  padding: 8px 0; font-style: italic;
+}
+
+/* locate button */
+.pp-dosha-inline .dp-locate-btn {
+  padding: 6px 12px; border-radius: 5px;
+  border: 1.5px solid var(--dp-line); background: transparent;
+  color: var(--dp-ink2); font: 600 12px/1 inherit; cursor: pointer;
+  white-space: nowrap; transition: border-color .15s;
+}
+.pp-dosha-inline .dp-locate-btn:hover { border-color: var(--dp-saffron); color: var(--dp-saffron); }
+.pp-dosha-inline .dp-locate-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* form footer */
+.pp-dosha-inline .dp-form-footer {
+  padding: 14px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: var(--dp-bg);
+  border-top: 1px solid var(--dp-line);
+  border-radius: 0 0 8px 8px;
+}
+html.dark .pp-dosha-inline .dp-form-footer { background: rgba(255,255,255,0.02); }
+.pp-dosha-inline .dp-calc-btn {
+  padding: 10px 26px; border: none; border-radius: 6px;
+  background: var(--dp-saffron); color: #fff;
+  font: 700 14px/1 inherit; cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.pp-dosha-inline .dp-calc-btn:hover { background: var(--dp-saffron-b); }
+.pp-dosha-inline .dp-calc-btn:disabled { opacity: .55; cursor: not-allowed; }
+.pp-dosha-inline .dp-clear-btn {
+  padding: 10px 20px; border: 1.5px solid var(--dp-saffron); border-radius: 6px;
+  background: transparent; color: var(--dp-saffron);
+  font: 600 14px/1 inherit; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.pp-dosha-inline .dp-clear-btn:hover { background: var(--dp-saffron-l); }
+html.dark .pp-dosha-inline .dp-clear-btn { border-color: var(--dp-saffron-b); color: var(--dp-saffron-b); }
+html.dark .pp-dosha-inline .dp-clear-btn:hover { background: rgba(200,89,10,0.15); }
+.pp-dosha-inline .dp-form-status { font-size: 12px; color: var(--dp-muted); }
+
+/* loading state */
+.pp-dosha-inline .dp-loading {
+  text-align: center; padding: 40px 20px;
+  color: var(--dp-muted); font-size: 14px;
+}
+
+/* ── Result grid ── */
+.pp-dosha-inline .dp-grid {
+  display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 8px;
+}
+@media (min-width: 680px) {
+  .pp-dosha-inline .dp-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.pp-dosha-inline .dp-card {
+  background: var(--dp-card);
+  border: 1px solid var(--dp-line);
+  border-radius: 8px; padding: 16px 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+html.dark .pp-dosha-inline .dp-card { box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+.pp-dosha-inline .dp-card.dp-full { grid-column: 1 / -1; }
+.pp-dosha-inline .dp-card h2 {
+  font-size: 16px; font-weight: 700; margin: 0 0 14px;
+  display: flex; align-items: center; gap: 8px; color: var(--dp-ink);
+  padding-bottom: 10px; border-bottom: 1px solid var(--dp-line);
+}
+
+/* ── Verdict badge ── */
+.pp-dosha-inline .dp-result { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.pp-dosha-inline .dp-verdict {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0;
+  font-weight: 800; text-align: center; line-height: 1.2;
+}
+.pp-dosha-inline .dp-verdict.present { background: var(--dp-bad-bg); color: var(--dp-bad); border: 2px solid var(--dp-bad); }
+.pp-dosha-inline .dp-verdict.absent  { background: var(--dp-good-bg); color: var(--dp-good); border: 2px solid var(--dp-good); }
+.pp-dosha-inline .dp-verdict.partial { background: var(--dp-neut-bg); color: var(--dp-neut); border: 2px solid var(--dp-neut); }
+.pp-dosha-inline .dp-verdict-icon { font-size: 26px; line-height: 1; margin-bottom: 4px; }
+.pp-dosha-inline .dp-verdict-text { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.pp-dosha-inline .dp-result-body { flex: 1; min-width: 160px; }
+.pp-dosha-inline .dp-result-title { font-size: 15px; font-weight: 800; color: var(--dp-ink); margin: 0 0 6px; }
+.pp-dosha-inline .dp-result-msg   { font-size: 13.5px; color: var(--dp-muted); line-height: 1.6; margin: 0 0 8px; }
+.pp-dosha-inline .dp-result-extra { font-size: 13px; color: var(--dp-ink2); margin: 0 0 8px; }
+.pp-dosha-inline .dp-exception-list { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pp-dosha-inline .dp-exception-list li { font-size: 12.5px; color: var(--dp-ink2); padding-left: 16px; position: relative; }
+.pp-dosha-inline .dp-exception-list li::before { content: '✓'; color: var(--dp-good); font-weight: 800; position: absolute; left: 0; }
+
+/* ── Planet table ── */
+.pp-dosha-inline .dp-planet-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pp-dosha-inline .dp-planet-table th,
+.pp-dosha-inline .dp-planet-table td { padding: 7px 10px; border-bottom: 1px solid var(--dp-line); text-align: left; }
+.pp-dosha-inline .dp-planet-table th { font-size: 10px; font-weight: 700; color: var(--dp-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.pp-dosha-inline .dp-planet-table tbody tr:last-child td { border-bottom: none; }
+.pp-dosha-inline .dp-planet-name { font-weight: 700; color: var(--dp-ink); }
+.pp-dosha-inline .dp-planet-sign { color: var(--dp-accent); font-weight: 600; }
+.pp-dosha-inline .dp-planet-deg  { color: var(--dp-muted); font-variant-numeric: tabular-nums; }
+.pp-dosha-inline .dp-ayanamsha   { font-size: 11px; color: var(--dp-muted); margin: 10px 0 0; }
+
+/* ── Nakshatra display ── */
+.pp-dosha-inline .dp-nakshatra-name { font-size: 22px; font-weight: 800; color: var(--dp-ink); margin-bottom: 4px; }
+.pp-dosha-inline .dp-nakshatra-pada { margin: 0 0 10px; color: var(--dp-muted); font-size: 13px; }
+
+/* ── Info boxes ── */
+.pp-dosha-inline .dp-info-box {
+  background: var(--dp-neut-bg); border: 1px solid rgba(122,92,0,0.20);
+  border-radius: 8px; padding: 13px 15px; margin-top: 14px;
+  font-size: 13.5px; color: var(--dp-ink2); line-height: 1.65;
+}
+html.dark .pp-dosha-inline .dp-info-box { background: rgba(254,220,11,0.07); border-color: rgba(254,220,11,0.14); }
+.pp-dosha-inline .dp-info-box strong { color: var(--dp-ink); }
+.pp-dosha-inline .dp-bad-box { background: var(--dp-bad-bg); border-color: rgba(198,40,40,0.22); color: var(--dp-bad); }
+html.dark .pp-dosha-inline .dp-bad-box { background: rgba(198,40,40,0.14); }
+
+/* ── Remedies ── */
+.pp-dosha-inline .dp-remedy-list { padding-left: 20px; margin: 0; }
+.pp-dosha-inline .dp-remedy-list li { margin-bottom: 7px; color: var(--dp-ink2); font-size: 14px; line-height: 1.5; }
+.pp-dosha-inline .dp-remedy-list li::marker { color: var(--dp-saffron); }
+
+/* ── Utilities hub ── */
+.pp-dosha-inline .dp-util-heading { font-size: 17px; font-weight: 700; margin: 0 0 14px; color: var(--dp-ink); }
+.pp-dosha-inline .dp-sub { color: var(--dp-muted); margin: 6px 0 18px; font-size: 14.5px; line-height: 1.55; }
+.pp-dosha-inline .dp-util-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;
+}
+.pp-dosha-inline .dp-util-card {
+  background: var(--dp-card); border: 1px solid var(--dp-line); border-radius: 10px;
+  padding: 18px 16px; text-decoration: none; display: block; cursor: pointer;
+  transition: box-shadow .2s, transform .18s, border-color .18s;
+}
+.pp-dosha-inline .dp-util-card:hover {
+  box-shadow: 0 6px 20px rgba(200,89,10,0.12); transform: translateY(-2px);
+  border-color: var(--dp-saffron);
+}
+html.dark .pp-dosha-inline .dp-util-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+.pp-dosha-inline .dp-util-icon { font-size: 32px; line-height: 1; margin-bottom: 9px; }
+.pp-dosha-inline .dp-util-name { font-size: 15px; font-weight: 700; color: var(--dp-ink); margin-bottom: 4px; }
+.pp-dosha-inline .dp-util-desc { font-size: 12.5px; color: var(--dp-muted); line-height: 1.5; }
+
+/* ── Kundali Chart ── */
+.pp-dosha-inline .kc-tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--dp-line);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.pp-dosha-inline .kc-tab {
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+  color: var(--dp-muted);
+  font: 600 13px/1 inherit;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color .15s, border-color .15s;
+  letter-spacing: 0.02em;
+}
+.pp-dosha-inline .kc-tab:hover { color: var(--dp-saffron); }
+.pp-dosha-inline .kc-tab.kc-active {
+  color: var(--dp-saffron);
+  border-bottom-color: var(--dp-saffron);
+}
+html.dark .pp-dosha-inline .kc-tab.kc-active { color: var(--dp-saffron); }
+
+.pp-dosha-inline .kc-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 0 10px;
+  min-height: 200px;
+}
+.pp-dosha-inline .kc-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+html.dark .pp-dosha-inline .kc-svg rect[fill="#fff"],
+html.dark .pp-dosha-inline .kc-svg rect[fill="#fafafa"],
+html.dark .pp-dosha-inline .kc-svg rect[fill="#f5f5f5"],
+html.dark .pp-dosha-inline .kc-svg circle[fill="#fff"] {
+  fill: #1e1e26 !important;
+}
+html.dark .pp-dosha-inline .kc-svg rect[fill="#fffef8"],
+html.dark .pp-dosha-inline .kc-svg circle[fill="#fffef8"] { fill: #1a1612 !important; }
+html.dark .pp-dosha-inline .kc-svg rect[fill="#fef2da"],
+html.dark .pp-dosha-inline .kc-svg circle[fill="#fef2da"] { fill: #1e1710 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#a07040"] { fill: #c09060 !important; }
+html.dark .pp-dosha-inline .kc-svg circle[stroke="#7c4215"] { stroke: #b06030 !important; }
+html.dark .pp-dosha-inline .kc-svg rect[fill="#fdf8f2"],
+html.dark .pp-dosha-inline .kc-svg circle[fill="#fdf8f2"] { fill: #17171f !important; }
+html.dark .pp-dosha-inline .kc-svg polygon[fill="#fff"] { fill: #1e1e26 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#3d1f06"] { fill: #d7bfa8 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#37474f"] { fill: #cfd8dc !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#c8590a"] { fill: #e07840 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#bdbdbd"],
+html.dark .pp-dosha-inline .kc-svg text[fill="#9e9e9e"] { fill: #555 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#795548"] { fill: #a1887f !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#c4956a"] { fill: #a07850 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#bcaaa4"] { fill: #6d4c41 !important; }
+html.dark .pp-dosha-inline .kc-svg text[fill="#c8200a"] { fill: #ef5350 !important; }
+html.dark .pp-dosha-inline .kc-svg line[stroke="#7c4215"],
+html.dark .pp-dosha-inline .kc-svg polygon[stroke="#7c4215"],
+html.dark .pp-dosha-inline .kc-svg path[stroke="#7c4215"],
+html.dark .pp-dosha-inline .kc-svg rect[stroke="#7c4215"] { stroke: #b06030 !important; }
+html.dark .pp-dosha-inline .kc-svg line[stroke="#2c3e50"],
+html.dark .pp-dosha-inline .kc-svg polygon[stroke="#2c3e50"],
+html.dark .pp-dosha-inline .kc-svg path[stroke="#2c3e50"],
+html.dark .pp-dosha-inline .kc-svg circle[stroke="#2c3e50"],
+html.dark .pp-dosha-inline .kc-svg rect[stroke="#2c3e50"] { stroke: #455a64 !important; }
+
+.pp-dosha-inline .kc-hl-note {
+  font-size: 12px;
+  color: var(--dp-saffron);
+  background: rgba(200,89,10,0.07);
+  border: 1px solid rgba(200,89,10,0.20);
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin: 2px 0 8px;
+  text-align: center;
+}
+
+/* ── Utilities section label ── */
+.pp-dosha-inline .dp-util-section-label {
+  font-size: 13px; font-weight: 700; color: var(--dp-saffron);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin: 0 0 10px; padding: 0;
+}
+
+/* ── Calc result hero (big sign/nakshatra display) ── */
+.pp-dosha-inline .dp-calc-result-hero {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 16px 0 8px;
+}
+.pp-dosha-inline .dp-calc-rashi-sym {
+  font-size: 56px; line-height: 1; flex-shrink: 0;
+  width: 84px; height: 84px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dp-saffron-l);
+  border: 1.5px solid rgba(200,89,10,0.22);
+  border-radius: 50%;
+}
+html.dark .pp-dosha-inline .dp-calc-rashi-sym {
+  background: rgba(232,137,42,0.12);
+  border-color: rgba(232,137,42,0.25);
+}
+.pp-dosha-inline .dp-calc-rashi-body { flex: 1; min-width: 0; }
+.pp-dosha-inline .dp-calc-rashi-name {
+  font-size: 28px; font-weight: 800; color: var(--dp-ink);
+  margin-bottom: 4px; line-height: 1.15;
+}
+.pp-dosha-inline .dp-calc-rashi-deg {
+  font-size: 13px; color: var(--dp-muted); line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .pp-dosha-inline .dp-calc-result-hero { flex-direction: column; align-items: flex-start; }
+  .pp-dosha-inline .dp-calc-rashi-name  { font-size: 22px; }
+}
+
+/* ── Gemstone Calculator Layout ── */
+.pp-dosha-inline .gem-result-dob {
+  font-size: 13px; color: var(--dp-muted); margin: 0 0 8px;
+}
+.pp-dosha-inline .gem-basis-note {
+  font-size: 12px; color: var(--dp-muted); margin: 0 0 18px;
+  padding: 8px 12px; background: var(--dp-saffron-l);
+  border-radius: 6px; border-left: 3px solid var(--dp-saffron);
+}
+html.dark .pp-dosha-inline .gem-basis-note {
+  background: rgba(232,137,42,0.1);
+}
+.pp-dosha-inline .gem-trio {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+  margin: 4px 0 6px;
+}
+.pp-dosha-inline .gem-trio-col {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; text-align: center;
+}
+.pp-dosha-inline .gem-trio-label {
+  font-size: 13px; font-weight: 700; color: var(--dp-saffron);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.pp-dosha-inline .gem-trio-shortname {
+  font-size: 18px; font-weight: 800; color: var(--dp-ink);
+}
+.pp-dosha-inline .gem-trio-img {
+  width: 90px; height: 90px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; position: relative;
+}
+.pp-dosha-inline .gem-trio-color-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+/* Gemstone comparison table */
+.pp-dosha-inline .gem-compare-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.pp-dosha-inline .gem-compare-table thead tr {
+  background: var(--dp-saffron); color: #fff;
+}
+.pp-dosha-inline .gem-compare-table thead th {
+  padding: 10px 12px; text-align: center; font-weight: 700;
+  font-size: 13px; color: #fff !important;
+}
+.pp-dosha-inline .gem-compare-table thead th:first-child {
+  text-align: left; width: 130px;
+}
+.pp-dosha-inline .gem-compare-table tbody tr:nth-child(even) {
+  background: var(--dp-saffron-l);
+}
+html.dark .pp-dosha-inline .gem-compare-table tbody tr:nth-child(even) {
+  background: rgba(232,137,42,0.07);
+}
+.pp-dosha-inline .gem-compare-table tbody tr:hover {
+  background: rgba(200,89,10,0.08);
+}
+.pp-dosha-inline .gem-compare-table td {
+  padding: 9px 12px; vertical-align: top;
+  border-bottom: 1px solid rgba(200,89,10,0.12);
+  color: var(--dp-ink); line-height: 1.5;
+}
+.pp-dosha-inline .gem-row-label {
+  font-weight: 600; color: var(--dp-saffron) !important;
+  white-space: nowrap;
+}
+.pp-dosha-inline .gem-compare-table tbody td:not(.gem-row-label) {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .pp-dosha-inline .gem-trio { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .pp-dosha-inline .gem-trio-img { width: 64px; height: 64px; }
+  .pp-dosha-inline .gem-trio-shortname { font-size: 14px; }
+  .pp-dosha-inline .gem-compare-table { font-size: 11px; }
+  .pp-dosha-inline .gem-compare-table td { padding: 7px 6px; }
+  .pp-dosha-inline .gem-row-label { font-size: 11px; white-space: normal; }
+  .pp-dosha-inline .gem-compare-table thead th:first-child { width: 80px; }
+}
+
+/* ── Rudraksha Calculator Layout ── */
+.pp-dosha-inline .rudra-result-dob {
+  font-size: 13px; color: var(--dp-muted); margin: 0 0 8px;
+}
+.pp-dosha-inline .rudra-basis-note {
+  font-size: 12px; color: var(--dp-muted); margin: 0 0 18px;
+  padding: 8px 12px; background: var(--dp-saffron-l);
+  border-radius: 6px; border-left: 3px solid var(--dp-saffron);
+}
+html.dark .pp-dosha-inline .rudra-basis-note {
+  background: rgba(232,137,42,0.1);
+}
+.pp-dosha-inline .rudra-trio {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+  margin: 4px 0 6px;
+}
+.pp-dosha-inline .rudra-trio-col {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; text-align: center;
+}
+.pp-dosha-inline .rudra-trio-label {
+  font-size: 13px; font-weight: 700; color: var(--dp-saffron);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.pp-dosha-inline .rudra-trio-mukhi {
+  font-size: 18px; font-weight: 800; color: var(--dp-ink);
+}
+.pp-dosha-inline .rudra-trio-img {
+  width: 90px; height: 90px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px;
+}
+.pp-dosha-inline .rudra-trio-color-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+.pp-dosha-inline .rudra-trio-deity {
+  font-size: 11px; color: var(--dp-muted); font-style: italic;
+}
+
+/* Rudraksha comparison table */
+.pp-dosha-inline .rudra-compare-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.pp-dosha-inline .rudra-compare-table thead tr {
+  background: var(--dp-saffron); color: #fff;
+}
+.pp-dosha-inline .rudra-compare-table thead th {
+  padding: 10px 12px; text-align: center; font-weight: 700;
+  font-size: 13px; color: #fff !important;
+}
+.pp-dosha-inline .rudra-compare-table thead th:first-child {
+  text-align: left; width: 130px;
+}
+.pp-dosha-inline .rudra-compare-table tbody tr:nth-child(even) {
+  background: var(--dp-saffron-l);
+}
+html.dark .pp-dosha-inline .rudra-compare-table tbody tr:nth-child(even) {
+  background: rgba(232,137,42,0.07);
+}
+.pp-dosha-inline .rudra-compare-table tbody tr:hover {
+  background: rgba(200,89,10,0.08);
+}
+.pp-dosha-inline .rudra-compare-table td {
+  padding: 9px 12px; vertical-align: top;
+  border-bottom: 1px solid rgba(200,89,10,0.12);
+  color: var(--dp-ink); line-height: 1.5;
+}
+.pp-dosha-inline .rudra-row-label {
+  font-weight: 600; color: var(--dp-saffron) !important;
+  white-space: nowrap;
+}
+.pp-dosha-inline .rudra-compare-table tbody td:not(.rudra-row-label) {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .pp-dosha-inline .rudra-trio { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .pp-dosha-inline .rudra-trio-img { width: 64px; height: 64px; }
+  .pp-dosha-inline .rudra-trio-mukhi { font-size: 14px; }
+  .pp-dosha-inline .rudra-compare-table { font-size: 11px; }
+  .pp-dosha-inline .rudra-compare-table td { padding: 7px 6px; }
+  .pp-dosha-inline .rudra-row-label { font-size: 11px; white-space: normal; }
+  .pp-dosha-inline .rudra-compare-table thead th:first-child { width: 80px; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .pp-dosha-inline .dp-form-table th { width: 100px; font-size: 12px; padding: 10px 10px; }
+  .pp-dosha-inline .dp-form-table td { padding: 9px 10px; }
+  .pp-dosha-inline .dp-sel-lg  { min-width: 120px; }
+  .pp-dosha-inline .dp-sel-xl  { min-width: 160px; }
+  .pp-dosha-inline .dp-info-media { flex-direction: column; }
+  .pp-dosha-inline .dp-result { flex-direction: column; align-items: flex-start; }
+  .pp-dosha-inline .dp-city-in { max-width: none; }
+  .pp-dosha-inline .dp-city-list { width: calc(100vw - 60px); max-width: none; }
+  .pp-dosha-inline .dp-city-item { padding: 13px 12px; font-size: 12px; }
+  .pp-dosha-inline .dp-locate-btn { padding: 8px 10px; font-size: 11px; }
+}
+
+/* ── Circular chart tooltip ─────────────────────────────────────────────────── */
+.kc-west-tooltip {
+  position: fixed;
+  z-index: 99999;
+  background: linear-gradient(135deg, rgba(18,18,28,0.97) 0%, rgba(30,22,42,0.97) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  max-width: 220px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  will-change: opacity, transform;
+}
+.kc-west-tooltip.kc-west-tooltip--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── Circular chart sector & planet interactivity ───────────────────────────── */
+.kc-west-sector {
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.kc-west-planet-dot {
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+/* ── North Indian chart house interactivity ─────────────────────────────────── */
+.kc-north-house {
+  cursor: pointer;
+  transition: filter 0.18s ease;
+}
+.kc-north-house:hover {
+  filter: brightness(1.18) drop-shadow(0 0 8px rgba(200,117,50,0.65));
+}
+
+/* Make the North chart SVG slightly larger on big screens */
+.kc-svg[viewBox="0 0 420 420"] {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Ayanamsa Toolbar  (kc-toolbar / kc-tbar-*)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.kc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #4a4a0f 0%, #5c5c15 60%, #4a3a0a 100%);
+  border-radius: 8px 8px 0 0;
+  padding: 6px 10px;
+  margin-bottom: 0;
+  gap: 6px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,220,100,0.15);
+  border-bottom: none;
+}
+
+.kc-tbar-group {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+/* Each toolbar button */
+.kc-tbar-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,220,100,0.12);
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+}
+.kc-tbar-item:hover {
+  background: rgba(255,220,100,0.14);
+  border-color: rgba(255,220,100,0.35);
+  box-shadow: 0 1px 6px rgba(255,200,50,0.12);
+}
+.kc-tbar-item.kct-on {
+  background: rgba(255,200,60,0.2);
+  border-color: rgba(255,200,60,0.5);
+  box-shadow: inset 0 0 0 1px rgba(255,200,60,0.25);
+}
+
+.kc-tbar-icon {
+  font-size: 12px;
+  line-height: 1;
+  color: #ffe082;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+.kc-tbar-label {
+  font-size: 11px;
+  color: #f5e6b0;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.kc-tbar-caret {
+  font-size: 10px;
+  color: #ffe082;
+  margin-left: 2px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* Ayanamsa item is slightly wider */
+.kc-tbar-ayan {
+  min-width: 0;
+  max-width: 200px;
+}
+.kc-tbar-ayan .kc-tbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 130px;
+}
+
+/* Ayanamsa value badge (right side of toolbar) */
+.kc-tbar-ayan-val {
+  font-size: 10.5px;
+  color: rgba(255,230,130,0.7);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.18);
+  border-radius: 4px;
+  border: 1px solid rgba(255,220,100,0.12);
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* Dropdown */
+.kc-tbar-drop {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 200px;
+  background: #2a2a08;
+  border: 1px solid rgba(255,220,100,0.25);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 9999;
+  overflow: hidden;
+}
+.kc-tbar-drop.kct-open {
+  display: block;
+}
+.kc-tbar-dd {
+  padding: 9px 14px;
+  font-size: 12.5px;
+  color: #f5e6b0;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,220,100,0.08);
+  transition: background 0.14s;
+}
+.kc-tbar-dd:last-child { border-bottom: none; }
+.kc-tbar-dd:hover { background: rgba(255,200,60,0.15); }
+.kc-tbar-dd.kct-active {
+  background: rgba(255,200,60,0.22);
+  color: #ffe082;
+  font-weight: 700;
+}
+.kc-tbar-dd.kct-active::before {
+  content: '✓ ';
+  color: #ffe082;
+}
+
+/* Popup chart modal */
+.kc-popup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+.kc-popup-inner {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.kc-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #555;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.kc-popup-close:hover { background: #f0f0f0; color: #000; }
+
+/* Responsive tweaks */
+@media (max-width: 500px) {
+  .kc-toolbar { padding: 5px 6px; gap: 4px; }
+  .kc-tbar-item { padding: 4px 7px; }
+  .kc-tbar-label { font-size: 10px; }
+  .kc-tbar-icon  { font-size: 11px; }
+  .kc-tbar-ayan .kc-tbar-label { max-width: 80px; }
+}

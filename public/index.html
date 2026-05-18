@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panchang Today — Tithi, Nakshatra, Muhurat, Choghadiya, Rahu Kalam | Panchang.pro</title>
+    <meta name="description" content="Free daily Hindu Panchang with today's Tithi, Nakshatra, Yoga, Karana, Sunrise/Sunset, Choghadiya, Shubh Muhurat, Rahu Kalam, Hora and Festivals — in 11 Indian languages: Hindi, Telugu, Tamil, Bengali, Gujarati, Marathi, Kannada, Malayalam, Punjabi, Odia and English." />
+    <meta name="keywords" content="panchang today 2025, aaj ka panchang, panchang 2025, hindu panchang 2025, today panchang, daily panchang, tithi today, nakshatra today, aaj ka tithi nakshatra, today shubh muhurat, aaj ka shubh muhurat, choghadiya today, aaj ka choghadiya, rahu kalam today, rahu kaal today, today sunrise sunset time, hindu calendar 2025, vikram samvat 2082, panchang calendar 2025, today rashifal, aaj ka rashifal, ekadashi 2025, amavasya 2025, purnima 2025, panchang in hindi, panchang in telugu, panchang in tamil, panchang app, free panchang online, today panchang india, gowri panchangam today, jain panchang today, hora today, pancha pakshi today, abhijit muhurat today, gulika kalam today, yamaganda today, panchang for today" />
+    <meta name="author" content="Panchang.pro" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="rating" content="general" />
+    <meta name="theme-color" content="#FEDC0B" />
+    <link rel="canonical" href="https://panchang.pro/" />
+
+    <!-- hreflang alternates for all 11 supported languages + x-default -->
+    <link rel="alternate" hreflang="x-default" href="https://panchang.pro/" />
+    <link rel="alternate" hreflang="en" href="https://panchang.pro/" />
+    <link rel="alternate" hreflang="hi" href="https://panchang.pro/hi/" />
+    <link rel="alternate" hreflang="te" href="https://panchang.pro/te/" />
+    <link rel="alternate" hreflang="ta" href="https://panchang.pro/ta/" />
+    <link rel="alternate" hreflang="bn" href="https://panchang.pro/bn/" />
+    <link rel="alternate" hreflang="gu" href="https://panchang.pro/gu/" />
+    <link rel="alternate" hreflang="mr" href="https://panchang.pro/mr/" />
+    <link rel="alternate" hreflang="kn" href="https://panchang.pro/kn/" />
+    <link rel="alternate" hreflang="ml" href="https://panchang.pro/ml/" />
+    <link rel="alternate" hreflang="pa" href="https://panchang.pro/pa/" />
+    <link rel="alternate" hreflang="or" href="https://panchang.pro/or/" />
+
+    <!-- Dark mode init — runs before React to prevent flash of wrong theme -->
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('panchang-theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <!-- Muhurta route detection — runs before React mounts so the 404
+         component is suppressed in <main> until /js/muhurta-overlay.js
+         renders the actual page. -->
+    <script>
+      (function () {
+        var rx = /^(?:\/[a-z]{2})?\/muhurta\/?(?:[a-z0-9-]+\/?)?$/i;
+        if (rx.test(location.pathname)) {
+          document.documentElement.classList.add('pp-muhurta-route');
+        }
+      })();
+    </script>
+
+    <!-- Planets route detection — early class for planets redesign overlay -->
+    <script>
+      (function () {
+        var rx = /^(?:\/[a-z]{2})?\/planets\/?$/i;
+        if (rx.test(location.pathname)) {
+          document.documentElement.classList.add('pp-planets-on');
+        }
+      })();
+    </script>
+
+    <!-- Eclipse route detection — hides React 404 until overlay injects real content -->
+    <script>
+      (function () {
+        var rx = /^(?:\/[a-z]{2})?\/planets\/(solar|lunar)-eclipse\/?$/i;
+        if (rx.test(location.pathname)) {
+          document.documentElement.classList.add('pp-ecl-route');
+        }
+      })();
+    </script>
+    <style>
+      html.pp-ecl-route main > *:not(.pp-ecl-inline) { display: none !important; }
+      html.pp-ecl-route main:empty::before,
+      html.pp-ecl-route main:not(:has(.pp-ecl-inline))::before {
+        content: '';
+        display: block;
+        width: 32px; height: 32px;
+        margin: 80px auto;
+        border-radius: 50%;
+        border: 3px solid rgba(0,0,0,0.1);
+        border-top-color: #C8380A;
+        animation: pp-mu-spin .8s linear infinite;
+      }
+      html.dark.pp-ecl-route main:empty::before,
+      html.dark.pp-ecl-route main:not(:has(.pp-ecl-inline))::before {
+        border-color: rgba(255,255,255,0.12);
+        border-top-color: #FEDC0B;
+      }
+    </style>
+
+    <!-- Festivals route detection — hides React default content until overlay renders -->
+    <script>
+      (function () {
+        var rx = /^(?:\/[a-z]{2})?\/festivals(?:\/|$)/i;
+        if (rx.test(location.pathname)) {
+          document.documentElement.classList.add('pp-fst-route');
+        }
+      })();
+    </script>
+    <style>
+      html.pp-fst-route main > *:not(.pp-festivals-inline) { display: none !important; }
+      html.pp-fst-route main:empty::before,
+      html.pp-fst-route main:not(:has(.pp-festivals-inline))::before {
+        content: '';
+        display: block;
+        width: 32px; height: 32px;
+        margin: 80px auto;
+        border-radius: 50%;
+        border: 3px solid rgba(0,0,0,0.1);
+        border-top-color: #15151A;
+        animation: pp-mu-spin .8s linear infinite;
+      }
+      html.dark.pp-fst-route main:empty::before,
+      html.dark.pp-fst-route main:not(:has(.pp-festivals-inline))::before {
+        border-color: rgba(255,255,255,0.12);
+        border-top-color: #FEDC0B;
+      }
+    </style>
+
+    <!-- Astrology/Dosha route detection — hides React default content until overlay renders -->
+    <script>
+      (function () {
+        var rx = /^(?:\/[a-z]{2})?\/astrology(?:\/|$)/i;
+        var initPath = location.pathname;
+        if (rx.test(initPath)) {
+          document.documentElement.classList.add('pp-astro-route');
+          window.__ppAstroInitialPath = initPath;
+          var _origPS = history.pushState.bind(history);
+          var _origRS = history.replaceState.bind(history);
+          function guard(orig) {
+            return function(state, title, url) {
+              var target = String(url || '');
+              if ((target === '/' || target === '' || target === window.location.origin + '/') && rx.test(window.__ppAstroInitialPath || '')) {
+                return;
+              }
+              return orig.call(history, state, title, url);
+            };
+          }
+          history.pushState = guard(_origPS);
+          history.replaceState = guard(_origRS);
+        }
+      })();
+    </script>
+    <style>
+      html.pp-astro-route main > *:not(.pp-dosha-inline) { display: none !important; }
+      html.pp-astro-route main:not(:has(.pp-dosha-inline))::before {
+        content: '';
+        display: block;
+        width: 32px; height: 32px;
+        margin: 80px auto;
+        border-radius: 50%;
+        border: 3px solid rgba(0,0,0,0.1);
+        border-top-color: #15151A;
+        animation: pp-mu-spin .8s linear infinite;
+      }
+      html.dark.pp-astro-route main:not(:has(.pp-dosha-inline))::before {
+        border-color: rgba(255,255,255,0.12);
+        border-top-color: #FEDC0B;
+      }
+    </style>
+    <style>
+      /* While the URL is a muhurta page, hide whatever React renders
+         inside <main> (its 404 / unknown-route view) until the overlay
+         injects the real .pp-muhurta-inline content. */
+      html.pp-muhurta-route main > *:not(.pp-muhurta-inline) { display: none !important; }
+      html.pp-muhurta-route main:empty::before,
+      html.pp-muhurta-route main:not(:has(.pp-muhurta-inline))::before {
+        content: '';
+        display: block;
+        width: 32px; height: 32px;
+        margin: 80px auto;
+        border-radius: 50%;
+        border: 3px solid rgba(0,0,0,0.1);
+        border-top-color: #15151A;
+        animation: pp-mu-spin .8s linear infinite;
+      }
+      html.dark.pp-muhurta-route main:empty::before,
+      html.dark.pp-muhurta-route main:not(:has(.pp-muhurta-inline))::before {
+        border-color: rgba(255,255,255,0.12);
+        border-top-color: #FEDC0B;
+      }
+      @keyframes pp-mu-spin { to { transform: rotate(360deg); } }
+
+      /* ══════════════════════════════════════════════════════════════════
+         Calendar Page — Two-column layout + Right-side detail panel  v7
+         Scoped to html.pp-cal-route (set synchronously before React renders)
+         ══════════════════════════════════════════════════════════════════ */
+
+      /* ── 1. Outer container: CSS Grid (calendar | 300px sidebar) ─── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] {
+        display: grid !important;
+        grid-template-columns: 1fr 300px !important;
+        column-gap: 20px !important;
+        align-items: start !important;
+      }
+
+      /* ── 2. Grid item placement ─────────────────────────────────── */
+      /* Nav header (justify-between) → full width */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div[class*="justify-between"] {
+        grid-column: 1 / -1 !important;
+      }
+      /* React built-in legend row → left column */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div[class*="flex-wrap"] {
+        grid-column: 1 !important;
+      }
+      /* Injected today-bar & legend → left column */
+      html.pp-cal-route .pp-cal-today-bar { grid-column: 1 !important; }
+      html.pp-cal-route .pp-cal-legend    { grid-column: 1 !important; }
+      /* Calendar grid wrapper → left column */
+      html.pp-cal-route .pp-cal-grid-wrap { grid-column: 1 !important; }
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div[class*="overflow-hidden"][class*="rounded-xl"]:not(.animate-in) {
+        grid-column: 1 !important;
+      }
+
+      /* ── 3. Placeholder when no date selected ──────────────────── */
+      #pp-clr-ph {
+        grid-column: 2 !important;
+        grid-row: 2 / span 10 !important;
+        position: sticky !important;
+        top: 74px !important;
+        background: rgba(255,248,230,.55) !important;
+        border: 1.5px dashed rgba(180,130,0,.24) !important;
+        border-radius: 14px !important;
+        padding: 40px 18px !important;
+        text-align: center !important;
+        color: rgba(60,40,15,.56) !important;
+        font-size: 13px !important;
+        font-style: italic !important;
+        line-height: 1.6 !important;
+        user-select: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      html.dark #pp-clr-ph {
+        background: rgba(28,20,8,.5) !important;
+        border-color: rgba(255,200,100,.1) !important;
+        color: rgba(244,236,217,.45) !important;
+      }
+      /* Hide placeholder when detail panel is open (JS adds .pp-has-detail to container) */
+      .pp-has-detail #pp-clr-ph {
+        display: none !important;
+      }
+
+      /* ── 4. Detail panel (right sidebar) ───────────────────────── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 {
+        grid-column: 2 !important;
+        grid-row: 2 / span 10 !important;
+        margin-top: 0 !important;
+        position: sticky !important;
+        top: 74px !important;
+        max-height: calc(100vh - 96px) !important;
+        overflow-y: auto !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(180,130,0,.28) transparent !important;
+        /* Light mode card */
+        background: #FFFBF0 !important;
+        border: 1px solid rgba(180,130,0,.22) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 4px 24px rgba(20,10,0,.1), 0 1px 4px rgba(20,10,0,.05) !important;
+        padding: 16px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 {
+        background: #22190A !important;
+        border-color: rgba(255,200,100,.1) !important;
+        box-shadow: 0 4px 24px rgba(0,0,0,.45) !important;
+      }
+
+      /* ── 5. Sidebar inner: Date heading (h2) ────────────────────── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 h2 {
+        font-family: Georgia, 'Times New Roman', serif !important;
+        font-size: 1.1rem !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        color: #1E120A !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 h2 {
+        color: #F0D89A !important;
+      }
+
+      /* ── 6. Sidebar inner: Sub-heading (Hindu month · Paksha) ───── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 > div:first-child > div > p,
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 > div:first-child p[class*="text-primary"],
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 p[class*="font-serif"] {
+        font-size: 11.5px !important;
+        font-weight: 600 !important;
+        color: #9E1226 !important;
+        margin-top: 2px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 p[class*="font-serif"] {
+        color: #F4906A !important;
+      }
+
+      /* ── 7. Sidebar inner: Close button ─────────────────────────── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 button {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: rgba(158,18,38,.65) !important;
+        border-radius: 6px !important;
+        border: 1px solid rgba(158,18,38,.22) !important;
+        padding: 3px 10px !important;
+        background: rgba(158,18,38,.06) !important;
+        transition: background .15s, color .15s !important;
+      }
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 button:hover {
+        background: rgba(158,18,38,.14) !important;
+        color: #9E1226 !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 button {
+        color: rgba(244,144,106,.7) !important;
+        border-color: rgba(244,144,106,.2) !important;
+        background: rgba(244,144,106,.06) !important;
+      }
+
+      /* ── 8. Festival pills ──────────────────────────────────────── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="rounded-full"][class*="text-xs"] {
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        padding: 3px 11px !important;
+        background: rgba(158,18,38,.09) !important;
+        color: #9E1226 !important;
+        border-color: rgba(158,18,38,.2) !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="rounded-full"][class*="text-xs"] {
+        background: rgba(244,144,106,.12) !important;
+        color: #F4906A !important;
+        border-color: rgba(244,144,106,.25) !important;
+      }
+
+      /* ── 9. Force 2-col grid inside sidebar (overrides lg:grid-cols-6 etc.) */
+      @media (min-width: 880px) {
+        html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+      }
+
+      /* ── 10. Panchang info cards (qo / PanchCard component) ─────── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div {
+        background: rgba(255,246,220,.75) !important;
+        border: 1px solid rgba(180,130,0,.18) !important;
+        border-radius: 10px !important;
+        padding: 9px 11px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div {
+        background: rgba(38,28,10,.75) !important;
+        border-color: rgba(255,200,100,.1) !important;
+      }
+      /* Card label (muted-foreground) */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div [class*="muted"] {
+        font-size: 8.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: .1em !important;
+        text-transform: uppercase !important;
+        color: rgba(158,96,48,.68) !important;
+        line-height: 1.2 !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div [class*="muted"] {
+        color: rgba(240,200,140,.5) !important;
+      }
+      /* Card value */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div [class*="font-semibold"],
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div [class*="font-bold"] {
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: #1E120A !important;
+        line-height: 1.3 !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div [class*="font-semibold"],
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="grid-cols"] > div [class*="font-bold"] {
+        color: #F0D89A !important;
+      }
+
+      /* ── 11. Inauspicious Timings section (bg-destructive/5) ───── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] {
+        background: rgba(158,18,38,.07) !important;
+        border: 1px solid rgba(158,18,38,.2) !important;
+        border-radius: 10px !important;
+        padding: 10px 12px !important;
+        margin-top: 10px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] {
+        background: rgba(200,56,10,.1) !important;
+        border-color: rgba(200,56,10,.22) !important;
+      }
+      /* Section heading */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] > p:first-child {
+        font-size: 9.5px !important;
+        font-weight: 900 !important;
+        letter-spacing: .1em !important;
+        text-transform: uppercase !important;
+        color: #9E1226 !important;
+        margin-bottom: 8px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] > p:first-child {
+        color: #F4906A !important;
+      }
+      /* Row items inside inauspicious */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 4px 0 !important;
+        border-bottom: 1px solid rgba(158,18,38,.09) !important;
+      }
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div:last-child {
+        border-bottom: none !important;
+      }
+      /* Label (muted) */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div [class*="muted"],
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div span:first-child {
+        color: #6B2030 !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div span:first-child {
+        color: rgba(244,144,106,.75) !important;
+      }
+      /* Value */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div span:last-child {
+        color: #9E1226 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-align: right !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-destructive"] [class*="space-y"] > div span:last-child {
+        color: #F4906A !important;
+      }
+
+      /* ── 12. Auspicious Timings section (bg-emerald-500/5) ──────── */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] {
+        background: rgba(20,120,60,.07) !important;
+        border: 1px solid rgba(20,120,60,.2) !important;
+        border-radius: 10px !important;
+        padding: 10px 12px !important;
+        margin-top: 10px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] {
+        background: rgba(20,120,60,.1) !important;
+        border-color: rgba(20,150,80,.2) !important;
+      }
+      /* Section heading */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] > p:first-child {
+        font-size: 9.5px !important;
+        font-weight: 900 !important;
+        letter-spacing: .1em !important;
+        text-transform: uppercase !important;
+        color: #166534 !important;
+        margin-bottom: 8px !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] > p:first-child {
+        color: #6EE7A0 !important;
+      }
+      /* Row items inside auspicious */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] [class*="space-y"] > div {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 4px 0 !important;
+        border-bottom: 1px solid rgba(20,120,60,.1) !important;
+      }
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] [class*="space-y"] > div:last-child {
+        border-bottom: none !important;
+      }
+      /* Label */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] [class*="space-y"] > div span:first-child {
+        color: #166534 !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] [class*="space-y"] > div span:first-child {
+        color: rgba(110,231,160,.75) !important;
+      }
+      /* Value */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] [class*="space-y"] > div span:last-child {
+        color: #166534 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-align: right !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="bg-emerald"] [class*="space-y"] > div span:last-child {
+        color: #6EE7A0 !important;
+      }
+
+      /* ── 13. Sidebar: all remaining muted text → readable ────────  */
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="muted-foreground"],
+      html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="text-muted"] {
+        color: #3A2010 !important;
+      }
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="muted-foreground"],
+      html.dark.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 [class*="text-muted"] {
+        color: rgba(240,200,140,.8) !important;
+      }
+
+      /* ── 14. Responsive ─────────────────────────────────────────── */
+      /* Tablet + Mobile (≤880px): single column, sidebar below calendar */
+      @media (max-width: 880px) {
+        html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] {
+          grid-template-columns: 1fr !important;
+        }
+        html.pp-cal-route div[class*="max-w-7xl"][class*="py-6"] > div.animate-in.slide-in-from-bottom-2 {
+          grid-column: 1 !important;
+          grid-row: auto !important;
+          position: static !important;
+          max-height: none !important;
+          overflow-y: visible !important;
+          padding: 16px !important;
+        }
+        #pp-clr-ph { display: none !important; }
+      }
+
+      /* Mobile (≤640px): compact calendar cells */
+      @media (max-width: 640px) {
+        html.pp-cal-on .pp-cal-grid > * {
+          min-height: 72px !important;
+          padding: 4px 5px !important;
+        }
+        html.pp-cal-on .pp-cal-grid > * span.font-mono.font-bold {
+          font-size: .92rem !important;
+        }
+        html.pp-cal-on .pp-cal-grid > * span.font-mono:not(.font-bold) {
+          font-size: 9px !important;
+        }
+        html.pp-cal-on .pp-cal-wday-row > * {
+          font-size: 9.5px !important;
+          padding: 7px 2px !important;
+          letter-spacing: 0 !important;
+        }
+        .pp-cal-today-bar { padding: 9px 12px !important; gap: 5px 10px !important; }
+        .pp-cal-today-bar-title { border-right: none !important; padding-right: 0 !important; font-size: 12px !important; width: 100% !important; }
+        .pp-cal-legend { font-size: 10px !important; gap: 4px 10px !important; padding: 7px 11px !important; }
+      }
+    </style>
+
+    <!-- Standard favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16"  href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32"  href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96"  href="/favicon-96x96.png" />
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="57x57"   href="/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60"   href="/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72"   href="/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76"   href="/apple-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
+    <link rel="apple-touch-icon"                 href="/apple-icon.png" />
+
+    <!-- Android / PWA -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Windows Tiles -->
+    <meta name="msapplication-TileColor"  content="#ffffff" />
+    <meta name="msapplication-TileImage"  content="/ms-icon-144x144.png" />
+    <meta name="msapplication-config"     content="/browserconfig.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name"   content="Panchang.pro" />
+    <meta property="og:title"       content="Panchang Today — Tithi, Nakshatra, Muhurat, Choghadiya, Rahu Kalam" />
+    <meta property="og:description" content="Free accurate Hindu Panchang in 11 Indian languages — today's Tithi, Nakshatra, Yoga, Karana, Sunrise/Sunset, Choghadiya, Shubh Muhurat, Rahu Kalam, Hora and Festivals." />
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://panchang.pro/" />
+    <meta property="og:locale"      content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="te_IN" />
+    <meta property="og:locale:alternate" content="ta_IN" />
+    <meta property="og:locale:alternate" content="bn_IN" />
+    <meta property="og:locale:alternate" content="gu_IN" />
+    <meta property="og:locale:alternate" content="mr_IN" />
+    <meta property="og:locale:alternate" content="kn_IN" />
+    <meta property="og:locale:alternate" content="ml_IN" />
+    <meta property="og:locale:alternate" content="pa_IN" />
+    <meta property="og:locale:alternate" content="or_IN" />
+    <meta property="og:image"       content="https://panchang.pro/opengraph.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"   content="Panchang.pro — Hindu Panchang & Calendar" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@panchangpro" />
+    <meta name="twitter:creator"     content="@panchangpro" />
+    <meta name="twitter:title"       content="Panchang Today — Tithi, Nakshatra, Muhurat, Choghadiya, Rahu Kalam" />
+    <meta name="twitter:description" content="Free daily Hindu Panchang in 11 Indian languages — Tithi, Nakshatra, Choghadiya, Shubh Muhurat, Rahu Kalam, Hora and Festivals." />
+    <meta name="twitter:image"       content="https://panchang.pro/opengraph.jpg" />
+    <meta name="twitter:image:alt"   content="Panchang.pro — Hindu Panchang & Calendar" />
+
+    <!-- Geo / Regional -->
+    <meta name="geo.region"          content="IN" />
+    <meta name="geo.placename"       content="India" />
+    <meta name="DC.language"         content="en" />
+    <meta name="language"            content="English" />
+    <meta name="revisit-after"       content="1 days" />
+
+    <!-- JSON-LD structured data: WebSite + Organization + SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://panchang.pro/#website",
+          "url": "https://panchang.pro/",
+          "name": "Panchang.pro",
+          "description": "Free daily Hindu Panchang with Tithi, Nakshatra, Yoga, Karana, Choghadiya, Shubh Muhurat, Rahu Kalam, Hora and Festivals in 11 Indian languages.",
+          "inLanguage": ["en", "hi", "te", "ta", "bn", "gu", "mr", "kn", "ml", "pa", "or"],
+          "publisher": { "@id": "https://panchang.pro/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://panchang.pro/blog?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://panchang.pro/#organization",
+          "name": "Panchang.pro",
+          "url": "https://panchang.pro/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://panchang.pro/apple-icon-180x180.png",
+            "width": 180,
+            "height": 180
+          },
+          "sameAs": []
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Panchang.pro — Hindu Panchang & Calendar",
+          "url": "https://panchang.pro/",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "description": "Daily Hindu Panchang showing today's Tithi, Nakshatra, Yoga, Karana, Choghadiya, Shubh Muhurat, Rahu Kalam, Gulika Kalam, Yamaganda, Abhijit Muhurat, Hora, sunrise, sunset and major Hindu festivals in 11 Indian languages."
+        }
+      ]
+    }
+    </script>
+
+    <!-- JSON-LD: WebPage (Homepage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://panchang.pro/#webpage",
+      "url": "https://panchang.pro/",
+      "name": "Panchang Today — Tithi, Nakshatra, Muhurat, Choghadiya, Rahu Kalam | Panchang.pro",
+      "description": "Free daily Hindu Panchang with today's Tithi, Nakshatra, Yoga, Karana, Sunrise/Sunset, Choghadiya, Shubh Muhurat, Rahu Kalam, Hora and Festivals in 11 Indian languages.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://panchang.pro/#website" },
+      "about": { "@id": "https://panchang.pro/#organization" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://panchang.pro/" }
+        ]
+      }
+    }
+    </script>
+
+    <!-- JSON-LD: FAQPage — People Also Ask / Featured Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Panchang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Panchang (also spelled Panchangam) is the traditional Hindu almanac that provides five key astronomical elements for each day: Tithi (lunar day), Nakshatra (lunar mansion), Yoga (auspicious/inauspicious period), Karana (half-day division), and Vara (weekday). It is used to determine auspicious times (Muhurat) for weddings, travel, business and other important activities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Tithi in Panchang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tithi is the lunar day in the Hindu calendar, calculated from the angular difference between the Sun and Moon — each 12° difference = one Tithi. There are 30 Tithis in a lunar month, divided into Shukla Paksha (bright fortnight, new moon to full moon) and Krishna Paksha (dark fortnight, full moon to new moon)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Rahu Kalam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rahu Kalam is an inauspicious time period of approximately 1.5 hours each day governed by Rahu, one of the shadow planets in Vedic astrology. Activities like starting new ventures, signing contracts, or performing ceremonies should be avoided during Rahu Kalam. It occurs at different times each weekday."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Choghadiya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choghadiya (also Chaughadiya) divides the day and night into 8 equal time slots of approximately 1.5 hours each. Each slot is assigned one of seven qualities: Amrit (best), Shubh (auspicious), Labh (profitable), Char (good for travel), Udveg (inauspicious), Kaal (inauspicious), or Rog (avoid). Amrit, Shubh, Labh and Char choghadiyas are used to select auspicious start times."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Shubh Muhurat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shubh Muhurat is an auspicious time window calculated using the Hindu Panchang for performing important life events — weddings (Vivah Muhurat), house warming (Griha Pravesh), vehicle purchase, business inauguration, and more. Panchang.pro calculates free daily Muhurat for all major life events based on your city's sunrise and sunset times."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Nakshatra in Panchang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nakshatra (lunar mansion) is the position of the Moon among 27 (or 28) star clusters in Vedic astronomy. Each Nakshatra spans 13°20' of the zodiac. Your Janma Nakshatra (birth star) is the nakshatra in which the Moon was placed at the time of your birth. Certain Nakshatras are auspicious for specific activities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Panchang.pro free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Panchang.pro is completely free to use. It provides daily Panchang, Muhurat calculator, Choghadiya, Rahu Kalam, Vedic astrology dosha calculators, birth chart tools, and Hindu festivals calendar — all free, with no registration required, in 11 Indian languages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does Panchang.pro support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Panchang.pro supports 11 Indian languages: English, Hindi (हिन्दी), Telugu (తెలుగు), Tamil (தமிழ்), Bengali (বাংলা), Gujarati (ગુજરાતી), Marathi (मराठी), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Punjabi (ਪੰਜਾਬੀ), and Odia (ଓଡ଼ିଆ)."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Synchronous: sets pp-cal-route on <html> immediately for CSS scoping -->
+    <script>
+      (function(){
+        if(/^(?:\/[a-z]{2})?\/calendar\/?$/i.test(location.pathname)){
+          document.documentElement.classList.add('pp-cal-route');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DaVyMvTL-langfix.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-cWQKIAKU.css">
+    <link rel="stylesheet" href="/blog-overlay.css">
+    <link rel="stylesheet" href="/css/timeline-responsive.css?v=1">
+  </head>
+  <body>
+    <!-- Crawler-readable keyword-rich summary. Hidden from JS-enabled browsers
+         (the React app renders a richer experience), but visible to search
+         engines that don't execute JS so the page never appears empty. -->
+    <noscript>
+      <header>
+        <h1>Panchang.pro — Today's Hindu Panchang, Tithi, Nakshatra & Shubh Muhurat</h1>
+        <p>
+          <strong>Panchang.pro</strong> is a free, accurate <strong>Hindu Panchang</strong> and
+          <strong>Hindu calendar</strong> showing today's <strong>Tithi</strong>,
+          <strong>Nakshatra</strong>, <strong>Yoga</strong>, <strong>Karana</strong>,
+          <strong>Sunrise &amp; Sunset</strong>, <strong>Choghadiya</strong>,
+          <strong>Shubh Muhurat</strong>, <strong>Rahu Kalam</strong>,
+          <strong>Gulika Kalam</strong>, <strong>Yamaganda</strong>,
+          <strong>Abhijit Muhurat</strong>, <strong>Hora</strong> and
+          major <strong>Hindu festivals</strong> — in 11 Indian languages:
+          English, हिन्दी (Hindi), తెలుగు (Telugu), தமிழ் (Tamil),
+          বাংলা (Bengali), ગુજરાતી (Gujarati), मराठी (Marathi),
+          ಕನ್ನಡ (Kannada), മലയാളം (Malayalam), ਪੰਜਾਬੀ (Punjabi) and
+          ଓଡ଼ିଆ (Odia).
+        </p>
+        <h2>Daily Panchang &amp; Hindu Calendar</h2>
+        <p>
+          Get today's <strong>Vikram Samvat</strong> and <strong>Shaka Samvat</strong> year,
+          <strong>Paksha</strong> (Shukla / Krishna), <strong>Hindu month</strong>, festival list,
+          <strong>Ekadashi</strong>, <strong>Amavasya</strong>, <strong>Purnima</strong>,
+          <strong>Sankashti Chaturthi</strong>, <strong>Pradosh Vrat</strong> and more.
+        </p>
+        <h2>Shubh Muhurat for important activities</h2>
+        <ul>
+          <li><a href="/muhurta/choghadiya">Choghadiya Muhurat</a> — auspicious time periods of the day &amp; night</li>
+          <li><a href="/muhurta/hora">Shubh Hora</a> — planetary hours for activity selection</li>
+          <li><a href="/muhurta/rahu-kalam">Rahu Kalam</a>, Yamaganda &amp; Gulika Kalam</li>
+          <li><a href="/muhurta/gowri-panchangam">Gowri Panchangam</a> (Tamil tradition)</li>
+          <li><a href="/muhurta/jain-pachchakkhaan">Jain Pachchakkhaan</a> timings</li>
+          <li><a href="/muhurta/panchaka-rahita">Panchaka Rahita</a> Muhurat</li>
+          <li><a href="/muhurta/udaya-lagna">Udaya Lagna</a> (rising sign times)</li>
+          <li><a href="/muhurta/pancha-pakshi">Pancha Pakshi</a></li>
+          <li><a href="/muhurta/vivah-muhurat">Vivah Muhurat</a> — Hindu wedding dates</li>
+          <li><a href="/muhurta/griha-pravesh">Griha Pravesh Muhurat</a> — house-warming dates</li>
+          <li><a href="/muhurta/vehicle-purchase">Vehicle Purchase Muhurat</a></li>
+          <li><a href="/muhurta/property-purchase">Property Purchase Muhurat</a></li>
+        </ul>
+        <p><a href="/calendar">Hindu Calendar</a> · <a href="/festivals">Hindu Festivals</a> · <a href="/blog">Astrology Blog</a></p>
+      </header>
+    </noscript>
+    <div id="root"></div>
+    <script src="/js/meta-keywords.js?v=1"></script>
+    <script src="/js/header-sync.js" defer></script>
+    <script src="/js/blog-overlay.js?v=2" defer></script>
+    <script src="/js/muhurta-overlay.js?v=2" defer></script>
+    <script src="/js/calendar-overlay.js" defer></script>
+    <script src="/js/monthly-calendar-redesign.js?v=13" defer></script>
+    <script src="/js/hero-redesign.js?v=23" defer></script>
+    <script src="/js/calendar-layout-right.js?v=7" defer></script>
+    <script src="/js/planets-redesign.js?v=5" defer></script>
+    <script src="/js/eclipse-overlay.js?v=4" defer></script>
+    <script src="/js/pp-page-ui.js?v=7" defer></script>
+    <script src="/js/astrology-overlay.js?v=7" defer></script>
+    <script src="/js/lang-short.js?v=1" defer></script>
+    <script src="/js/header-tweaks.js?v=2" defer></script>
+    <script src="/js/search-overlay.js?v=3" defer></script>
+    <script src="/js/festival-overlay.js?v=2" defer></script>
+  </body>
+</html>

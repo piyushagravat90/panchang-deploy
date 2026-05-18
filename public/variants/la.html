@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LA · Split Panel</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F0EAD8;color:#15151A;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px;}
+  .variant-label{font-size:10px;font-weight:700;letter-spacing:.16em;color:rgba(21,21,26,.35);text-transform:uppercase;margin-bottom:14px;text-align:center;}
+
+  /* ── HERO SHELL ── */
+  .hero{width:100%;max-width:960px;display:flex;border-radius:20px;overflow:hidden;border:1px solid rgba(180,130,0,.16);box-shadow:0 4px 24px rgba(20,20,30,.08);}
+
+  /* LEFT PANEL — editorial, cream-to-amber, vertical stack */
+  .left{flex:0 0 38%;background:linear-gradient(175deg,#FFFBEE 0%,#FFE9A0 60%,#FFD96A 100%);display:flex;flex-direction:column;padding:22px 24px 22px;position:relative;border-right:1px solid rgba(180,130,0,.2);}
+  /* decorative Om-ish circle */
+  .left::after{content:'☸';position:absolute;bottom:16px;right:16px;font-size:64px;color:rgba(181,23,46,.06);line-height:1;}
+
+  .left-top{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;}
+  .location-line{font-size:11px;color:rgba(21,21,26,.45);font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
+  .location-dot{width:5px;height:5px;border-radius:50%;background:rgba(21,21,26,.25);}
+  .date-label{font-size:9px;letter-spacing:.22em;font-weight:800;color:#B5172E;text-transform:uppercase;margin-top:auto;padding-top:20px;}
+  .date-big{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,3.8vw,46px);line-height:1.0;font-weight:700;color:#15151A;margin-top:4px;}
+  .date-day{display:block;font-family:Georgia,'Times New Roman',serif;font-size:clamp(18px,2.2vw,26px);color:#B5172E;font-style:italic;margin-top:2px;}
+
+  /* tithi block inside left panel */
+  .tithi-wrap{margin-top:24px;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.45);border:1px solid rgba(181,23,46,.15);border-radius:16px;padding:14px 16px;}
+  .tithi-moon{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:radial-gradient(circle at 33% 30%,#FFF4C0,#C88A12 78%);box-shadow:inset -6px -6px 14px rgba(0,0,0,.22),0 3px 12px rgba(200,138,18,.35);}
+  .tithi-info{}
+  .tithi-lbl{font-size:9px;letter-spacing:.22em;font-weight:800;color:#B5172E;text-transform:uppercase;}
+  .tithi-name{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;color:#15151A;line-height:1.1;margin-top:2px;}
+  .tithi-paksha{font-size:11.5px;color:rgba(21,21,26,.5);margin-top:3px;}
+
+  /* samvat tags */
+  .samvat-tags{display:flex;flex-direction:column;gap:5px;margin-top:16px;}
+  .samvat-tag{font-size:11px;font-weight:700;color:rgba(21,21,26,.6);background:rgba(255,255,255,.5);border:1px solid rgba(20,20,30,.1);border-radius:7px;padding:4px 10px;display:inline-block;align-self:flex-start;}
+
+  /* RIGHT PANEL */
+  .right{flex:1 1 auto;background:linear-gradient(175deg,#FFFCF2 0%,#FFF5D8 100%);display:flex;flex-direction:column;padding:18px 20px;}
+
+  /* top strip inside right panel */
+  .top-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(20,20,30,.07);}
+  .nav-pill{display:inline-flex;align-items:center;gap:4px;padding:5px 9px 5px 5px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(20,20,30,.09);font-size:12px;font-weight:600;cursor:pointer;}
+  .nav-ico{width:20px;height:20px;border-radius:50%;background:#15151A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+  .time-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 7px 5px 11px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(20,20,30,.09);font-size:12px;font-weight:600;}
+  .time-val{font-variant-numeric:tabular-nums;font-weight:800;}
+  .seg{display:inline-flex;background:rgba(0,0,0,.06);border-radius:999px;padding:2px;}
+  .seg button{appearance:none;border:none;background:transparent;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;cursor:pointer;color:inherit;}
+  .seg button.on{background:#15151A;color:#FFF7E0;}
+  .today-chip{margin-left:auto;padding:5px 12px;border-radius:999px;background:#B5172E;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;display:flex;align-items:center;gap:5px;}
+  .today-chip::before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;}
+
+  /* 2×2 card grid */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;flex:1 1 auto;}
+  .card{border-radius:13px;background:#FFFCEE;border:1px solid rgba(20,20,30,.07);padding:12px 13px;display:flex;flex-direction:column;gap:7px;}
+  .card.vedic{background:linear-gradient(160deg,#FFFBDF,#FFF1B0);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;}
+  .card-lbl{font-size:9.5px;letter-spacing:.2em;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
+  .card-lbl svg{width:11px;height:11px;}
+  .card.fest .card-lbl{color:#B5172E;}
+  .card.vedic .card-lbl{color:#9A6D10;}
+  .card.sun .card-lbl{color:#C05B12;}
+  .card.moon .card-lbl{color:#4E7FA0;}
+  .viewall{font-size:9.5px;font-weight:700;color:rgba(21,21,26,.38);text-decoration:none;}
+
+  /* festival */
+  .upcrow{display:flex;align-items:baseline;gap:6px;margin-top:2px;}
+  .days-pill{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(181,23,46,.08);color:#B5172E;white-space:nowrap;}
+  .fest-nm{font-size:12.5px;font-weight:700;color:#15151A;}
+
+  /* vedic */
+  .vedic-num{font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:800;color:#8A5E0A;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.1;}
+  .vedic-sub{font-size:9px;letter-spacing:.18em;font-weight:700;color:rgba(138,94,10,.55);}
+  .vedic-meta{margin-top:auto;font-size:10.5px;color:rgba(21,21,26,.42);}
+
+  /* sun/moon */
+  .sm-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+  .sm-key{color:rgba(21,21,26,.52);font-weight:600;}
+  .sm-val{font-weight:800;font-variant-numeric:tabular-nums;}
+</style>
+</head>
+<body>
+<p class="variant-label">LA · Split Panel — editorial left / data right, bi-columnar composition</p>
+
+<div class="hero">
+
+  <!-- LEFT: big date + tithi editorial block -->
+  <div class="left">
+    <div class="left-top">
+      <div class="location-line">
+        <span>New Delhi</span>
+        <span class="location-dot"></span>
+        <span>UTC+05:30</span>
+      </div>
+    </div>
+    <div class="date-label">Today's Panchang</div>
+    <div class="date-big">
+      2nd May<br>2026
+      <span class="date-day">Saturday</span>
+    </div>
+    <div class="tithi-wrap">
+      <div class="tithi-moon"></div>
+      <div class="tithi-info">
+        <div class="tithi-lbl">Tithi</div>
+        <div class="tithi-name">Panchami</div>
+        <div class="tithi-paksha">Shukla Paksha</div>
+      </div>
+    </div>
+    <div class="samvat-tags">
+      <span class="samvat-tag">Vikram Samvat 2083</span>
+      <span class="samvat-tag">Shaka Samvat 1948</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: controls + 2×2 cards -->
+  <div class="right">
+    <div class="top-strip">
+      <div class="nav-pill">
+        <span class="nav-ico">‹</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        2 May 2026
+        <span class="nav-ico">›</span>
+      </div>
+      <div class="time-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        <span class="time-val">10:24 AM</span>
+        <span class="seg"><button>12h</button><button class="on">24h</button><button>24+</button></span>
+      </div>
+      <div class="today-chip">TODAY</div>
+    </div>
+
+    <div class="cards">
+      <!-- Festivals -->
+      <div class="card fest">
+        <div class="card-head">
+          <span class="card-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21l3-9 3 6 3-12 3 9 4-3"/></svg>FESTIVALS</span>
+          <a class="viewall" href="#">ALL ›</a>
+        </div>
+        <div class="upcrow"><span class="days-pill">29d</span><span class="fest-nm">Guru Purnima</span></div>
+        <div class="upcrow"><span class="days-pill">34d</span><span class="fest-nm">Rath Yatra</span></div>
+      </div>
+
+      <!-- Vedic Time -->
+      <div class="card vedic">
+        <div class="card-head">
+          <span class="card-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>VEDIC TIME</span>
+          <span class="seg"><button class="on">60</button><button>30</button></span>
+        </div>
+        <div class="vedic-num">14:38:22</div>
+        <div class="vedic-sub">GHATI · PAL · VIPAL</div>
+        <div class="vedic-meta">Since Sunrise 5:46 AM</div>
+      </div>
+
+      <!-- Sun -->
+      <div class="card sun">
+        <div class="card-head">
+          <span class="card-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>SUN</span>
+        </div>
+        <div class="sm-row"><span class="sm-key">↑ Sunrise</span><span class="sm-val">5:46 AM</span></div>
+        <div class="sm-row"><span class="sm-key">↓ Sunset</span><span class="sm-val">6:58 PM</span></div>
+      </div>
+
+      <!-- Moon -->
+      <div class="card moon">
+        <div class="card-head">
+          <span class="card-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>MOON</span>
+        </div>
+        <div class="sm-row"><span class="sm-key">↑ Moonrise</span><span class="sm-val">10:12 AM</span></div>
+        <div class="sm-row"><span class="sm-key">↓ Moonset</span><span class="sm-val">11:44 PM</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

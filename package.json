@@ -1,0 +1,25 @@
+{
+  "name": "panchangpro-backend",
+  "version": "3.0.0",
+  "description": "Panchang.pro backend + admin panel (Express + MySQL, fully portable)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "migrate": "node server/migrate.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.5",
+    "slugify": "^1.6.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
